@@ -1,0 +1,7 @@
+# Settings of the amplitude along rays (skymamba.raytrace.focusing).
+
+[focusing]
+angle_step_rad = { value = 3.0e-4, unit = "rad", status = "assumed", source = "angle between a ray and its neighbours. In a quasi-parabolic layer the area is then right to 5e-5 of itself (1e-4: 2e-4, from the error of the tracer at the kink at its base, and a noisy distance to the caustic); in a Chapman layer to 1e-5 (tests/physics/test_focusing.py)" }
+max_area_error = { value = 1.0e-3, unit = "1", status = "assumed", source = "largest error of the area over the area, from two fans whose steps differ; closer neighbours are traced where it is larger. The field is then wrong by half of it" }
+min_angle_step_rad = { value = 1.0e-8, unit = "rad", status = "assumed", source = "closest neighbours. In a Chapman layer 0.01 degrees below penetration the area is within 5e-6 of the derivative of the range integral for steps from 1e-6 to 1e-8 rad, so the tracer is not the limit there" }
+min_caustic_phase_rad = { value = 3.0, unit = "rad", status = "assumed", source = "phase between the two rays that merge at a caustic below which no amplitude is given. The first correction to geometric optics beside a caustic is 5/(36 phase) of each ray, 5 % here (asymptotic series of the Airy function, DLMF 9.7, from memory)" }

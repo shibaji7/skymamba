@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: LGPL-3.0-or-later
+# Copyright (C) 2026 Shibaji Chakraborty
+
+[density_grid]
+floor_ne_m3 = { value = 1.0, unit = "m^-3", status = "assumed", source = "a density up to this is read as none at all, because the logarithm of the density is interpolated; its plasma frequency is 9 Hz, nothing at HF" }
+smooth_peak_ratio = { value = 2.0, unit = "", status = "assumed", source = "a peak whose neighbouring levels differ by more than this factor is not resolved and gets no bulge between levels; two equal levels of a thin layer on a background 100 times lower otherwise gave a density 2.4 times too high between them" }
+
+[thin_layers]
+below_scale_km = { value = 1.0, unit = "km", status = "assumed", source = "solvers look at the medium at least every 0.5 km of height by default, which is enough for changes over 1 km or more; levels closer than this, and waves that change over less, are declared as thin layers" }
+
+[limits]
+max_alt_km = { value = 60000.0, unit = "km", status = "assumed", source = "9 Earth radii, above every ionosphere model; a grid of the ionosphere given in metres goes higher" }
+min_f107_sfu = { value = 40.0, unit = "sfu", status = "assumed", source = "well below the lowest daily F10.7 on record, about 62 to 65 sfu; a value in W m^-2 Hz^-1 is smaller" }
+max_field_t = { value = 1.0e-3, unit = "T", status = "assumed", source = "15 times the strongest field at the Earth's surface (6.7e-5 T); a field in nT or gauss is larger" }
+
+[geomagnetic]
+reference_radius_km = { value = 6371.2, unit = "km", status = "sourced", source = "reference radius of the IGRF: Alken et al. (2021), IGRF 13th generation, Earth Planets Space 73, 49, eq. 1" }
+dipole_epoch_year = { value = 2020.0, unit = "year", status = "sourced", source = "epoch of the coefficients below" }
+g10_nt = { value = -29404.8, unit = "nT", status = "sourced", source = "IGRF-13, epoch 2020.0 (coefficient file IGRF13.shc)" }
+g11_nt = { value = -1450.9, unit = "nT", status = "sourced", source = "IGRF-13, epoch 2020.0 (coefficient file IGRF13.shc)" }
+h11_nt = { value = 4652.5, unit = "nT", status = "sourced", source = "IGRF-13, epoch 2020.0 (coefficient file IGRF13.shc)" }
+g10_rate_nt_yr = { value = 5.7, unit = "nT/yr", status = "sourced", source = "IGRF-13 secular variation 2020-2025: 2025.0 minus 2020.0 in IGRF13.shc, over 5 years" }
+g11_rate_nt_yr = { value = 7.4, unit = "nT/yr", status = "sourced", source = "IGRF-13 secular variation 2020-2025: 2025.0 minus 2020.0 in IGRF13.shc, over 5 years" }
+h11_rate_nt_yr = { value = -25.9, unit = "nT/yr", status = "sourced", source = "IGRF-13 secular variation 2020-2025: 2025.0 minus 2020.0 in IGRF13.shc, over 5 years" }

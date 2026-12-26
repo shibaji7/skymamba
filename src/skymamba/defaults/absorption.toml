@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: LGPL-3.0-or-later
+# Copyright (C) 2026 Shibaji Chakraborty
+# Settings of skymamba.absorption. The collision coefficients are in physics.toml.
+
+[absorption]
+deviative_n_max = { value = 0.9, unit = "1", status = "assumed", source = "absorption collected where Re(n) is below this counts as deviative; at 0.9 the non-deviative formula is 10 % too small. It moves loss between the two parts and never changes the total" }
+neutral_share = { value = 1.0, unit = "1", status = "assumed", source = "used by the Sen-Wyller model: all collisions are with neutrals. Right below 120 km; higher up the share has no visible effect (see skymamba/absorption/_loss.py)" }
+rel_tol = { value = 1e-6, unit = "1", status = "assumed", source = "far below every uncertainty of the inputs; an integral stops being refined when it changes by less than this part of itself" }
+abs_tol_db = { value = 1e-9, unit = "dB", status = "assumed", source = "ends the refinement of integrals that are almost zero" }
+max_halvings = { value = 45, unit = "1", status = "assumed", source = "a panel of 1 km halved 45 times is at rounding (3e-14 km); smooth layers need fewer than 10, jumps about 25" }
+
+[vertical_absorption]
+scan_step_km = { value = 0.25, unit = "km", status = "assumed", source = "step of the search for the reflection height; the peaks it finds are then refined, so only a layer thinner than this can be missed, and none that the medium declares (contracts.ThinLayer)" }
+scan_top_km = { value = 1000.0, unit = "km", status = "assumed", source = "the search for an echo ends here, or where the medium ends; higher than any F2 peak" }
+panel_km = { value = 1.0, unit = "km", status = "assumed", source = "the medium is looked at 15 times in each panel, so an absorbing layer 0.2 km thick is always seen, and then resolved by the error control; panels are shorter in the thin layers that the medium declares" }
+
+[turning_point]
+warn_transmission = { value = 0.003, unit = "1", status = "assumed", source = "part T of the amplitude that the O wave loses to the Z mode at X = 1. In 50 coupled full-wave solutions (3 MHz, Chapman layers of 4.7 to 5.1 km scale, dips of 70 to 80 deg, T from 3e-4 to 0.15) the echo was weaker than the ray value by 0 to about -20 log10(1 - 2 T) dB, whatever the collisions: 0.05 dB here" }
+max_transmission = { value = 0.1, unit = "1", status = "assumed", source = "above it the loss is NaN. By the same rule up to 1.9 dB are missing at this value (2.5 dB found at T = 0.13); at a dip of 85 deg with a scale of 10 km T is 0.37 and 10 dB are missing" }
+max_beyond_error = { value = 0.03, unit = "1", status = "assumed", source = "largest difference between two polynomial continuations of n^2 to complex heights, as a part of the loss beyond the real reflection height; that is itself a few per cent of the total" }
+
+[ray_absorption]
+max_height_step_km = { value = 1.0, unit = "km", status = "assumed", source = "panels between two points of a ray climb no more than this, with 15 samples in each: an absorbing layer 0.2 km thick is always seen" }
+max_step_km = { value = 5.0, unit = "km", status = "assumed", source = "the same along a level ray, in group path: structures of about 1 km are seen" }
+turning_n2_low = { value = 0.4, unit = "1", status = "assumed", source = "where 1 - X of the ray is below this, the loss is taken to first order in the collisions, which is right at a turning point. Largest error of the total against the complex phase integral, (f/fc)^2 = 0.5, elevations of 30 to 90 deg: 1.0 Z^2 with 0.4 and 0.8; 1.4 Z^2 with 0.2 and 0.5; 2.1 Z^2 with 0.1 and 0.3" }
+turning_n2_high = { value = 0.8, unit = "1", status = "assumed", source = "above this, it is that of the full index, which is right for any number of collisions; in between the two are mixed smoothly" }
+max_turning_error = { value = 0.01, unit = "1", status = "assumed", source = "X mode: a warning is given where the part missed at the turning point may be more than this part of the total" }
+max_spacing_km = { value = 25.0, unit = "km", status = "assumed", source = "group path between two points inside the plasma, above which a warning is given. Error of the loss in a layer of 50 km scale height: 2e-5 with points 20 km apart, 1e-3 with 50 km, 2 to 8 % with 150 km; in one of 10 km scale height 2 % with 20 km" }
+max_delay_error = { value = 0.01, unit = "1", status = "assumed", source = "group minus phase path is the integral of X, on which absorption depends. If that of the ray and that of the medium differ by more than this part, the ray was traced in another medium or has points too far apart, and a warning is given" }
+min_delay = { value = 1e-3, unit = "1", status = "assumed", source = "added to the difference allowed, as a part of the group path: rays through almost empty space are not compared" }
+min_n2 = { value = -1e-3, unit = "1", status = "assumed", source = "a mode with Re(n^2) below this cannot follow the ray; the margin lets a vertical ray touch the reflection height with its rounding errors" }
+
+[highest_affected_frequency]
+min_hz = { value = 2e6, unit = "Hz", status = "assumed", source = "lowest frequency searched: just above the electron gyrofrequency everywhere on Earth" }
+max_hz = { value = 1e8, unit = "Hz", status = "assumed", source = "highest frequency searched: three times the top of the HF band" }
+rel_tol = { value = 1e-5, unit = "1", status = "assumed", source = "50 Hz at 5 MHz" }

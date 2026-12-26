@@ -1,0 +1,11 @@
+elevation   landings along the path (km)   last one, to the right of the path (km)
+    8 deg     1927     3802     5698                  28
+   11 deg     1640     3213     4751                  81
+   14 deg     1430     2842     4268                  51
+   17 deg     1269     2543     3824                  28
+   20 deg     1141     2281     3414                  29
+   23 deg     1038     2058     3078                  44
+   26 deg      954     1874     2817                  56
+   29 deg      883     1722     2607                  59
+   32 deg      824     1595     2423                  59
+   35 deg      776     1489     2250                  70

@@ -1,0 +1,29 @@
+# Coefficients of skymamba.physics, in SI units. The literature gives the collision coefficients for densities in cm^-3: 1e6 times larger.
+# Fits for neutrals: nu = a n (1 + b Te^q) Te^p, n in m^-3 and Te in K; the powers p and q are in skymamba/physics/collision.py.
+# None of the documents read here is the book of Schunk and Nagy itself: each quotes it, and the sources below name what was read.
+
+[collision]
+nu_en_n2_a = { value = 2.33e-17, unit = "m^3 s^-1 K^-1", status = "sourced", source = "2.33e-11 for cm^-3: Guo et al. 2026, arXiv:2607.12294, eq. 21a, and flipchem msis.py, both quoting Schunk and Nagy, Ionospheres (Table 4.6)" }
+nu_en_n2_b = { value = -1.21e-4, unit = "K^-1", status = "sourced", source = "Guo et al. 2026, arXiv:2607.12294, eq. 21a, quoting Schunk and Nagy, Ionospheres; flipchem msis.py rounds it to -1.2e-4" }
+nu_en_o2_a = { value = 1.82e-16, unit = "m^3 s^-1 K^-0.5", status = "sourced", source = "1.82e-10 for cm^-3: Guo et al. 2026, arXiv:2607.12294, eq. 21b, and flipchem msis.py, both quoting Schunk and Nagy, Ionospheres (Table 4.6)" }
+nu_en_o2_b = { value = 3.6e-2, unit = "K^-0.5", status = "sourced", source = "Guo et al. 2026, arXiv:2607.12294, eq. 21b, and flipchem msis.py, both quoting Schunk and Nagy, Ionospheres (Table 4.6)" }
+nu_en_o_a = { value = 8.9e-17, unit = "m^3 s^-1 K^-0.5", status = "sourced", source = "8.9e-11 for cm^-3: Guo et al. 2026, arXiv:2607.12294, eq. 21c, and flipchem msis.py, both quoting Schunk and Nagy, Ionospheres (Table 4.6)" }
+nu_en_o_b = { value = 5.7e-4, unit = "K^-1", status = "sourced", source = "Guo et al. 2026, arXiv:2607.12294, eq. 21c, and flipchem msis.py, both quoting Schunk and Nagy, Ionospheres (Table 4.6)" }
+nu_en_he_a = { value = 4.6e-16, unit = "m^3 s^-1 K^-0.5", status = "sourced", source = "4.6e-10 for cm^-3: source code of flipchem (msis.py) and lir_achem (compute_collision_frequency), both quoting Schunk and Nagy" }
+nu_en_h_a = { value = 4.5e-15, unit = "m^3 s^-1 K^-0.5", status = "sourced", source = "4.5e-9 for cm^-3: source code of flipchem (msis.py) and lir_achem (compute_collision_frequency), both quoting Schunk and Nagy" }
+nu_en_h_b = { value = -1.35e-4, unit = "K^-1", status = "sourced", source = "source code of flipchem (msis.py) and lir_achem (compute_collision_frequency), both quoting Schunk and Nagy" }
+nu_ei_a = { value = 5.45e-5, unit = "m^3 s^-1 K^1.5", status = "sourced", source = "54.5 for cm^-3 and singly charged ions: Guo et al. 2026, arXiv:2607.12294, eq. 20, quoting Schunk and Nagy, Ionospheres" }
+nu_m_per_pa = { value = 6.41e5, unit = "m^2 s^-1 N^-1", status = "sourced", source = "6.41(+-0.11)e5, Friedrich 2016, Handbook of the Lower Ionosphere, TU Graz, eq. 5.5, after Friedrich and Torkar 1983; most probable speed sqrt(2kT/m), so it is the nu_m of Sen and Wyller" }
+nu_m_warm_a = { value = 2.637e6, unit = "m^2 s^-1 N^-1 K^0.5", status = "sourced", source = "K = a Te^-0.5 + b, credited to Friedrich and Torkar 1983, J. Atmos. Terr. Phys. 45, 267, in the code that it was taken from; that paper was not read here. Checked against Friedrich 2016, Handbook of the Lower Ionosphere, TU Graz, p. 138, after the cross sections of Aggarwal and Setty 1980: K = 7.10e5 at 150 K and 6.47e5 at 300 K, which a and b give to every digit; its eq. 2.9 gives a = 2.68e6" }
+nu_m_warm_b = { value = 4.945e5, unit = "m^2 s^-1 N^-1", status = "sourced", source = "as nu_m_warm_a; eq. 2.9 of Friedrich 2016 gives b = 4.94e5" }
+
+[ground]
+sea_eps_r = { value = 70.0, unit = "1", status = "sourced", source = "sea water of average salinity, 20 C: Rec. ITU-R P.527-6, figure 24, curve A, constant from 10 kHz to 1 GHz" }
+sea_sigma_s_m = { value = 5.0, unit = "S/m", status = "sourced", source = "as sea_eps_r" }
+wet_eps_r = { value = 30.0, unit = "1", status = "sourced", source = "wet ground: Rec. ITU-R P.527-6, figure 24, curve B, constant below 30 MHz" }
+wet_sigma_s_m = { value = 1e-2, unit = "S/m", status = "sourced", source = "as wet_eps_r" }
+medium_dry_eps_r = { value = 15.0, unit = "1", status = "sourced", source = "medium dry ground: Rec. ITU-R P.527-6, figure 24, curve D, constant below 30 MHz" }
+medium_dry_sigma_s_m = { value = 1e-3, unit = "S/m", status = "sourced", source = "as medium_dry_eps_r" }
+very_dry_eps_r = { value = 3.0, unit = "1", status = "sourced", source = "very dry ground: Rec. ITU-R P.527-6, figure 24, curve E, constant below 30 MHz" }
+very_dry_sigma_s_m = { value = 1e-4, unit = "S/m", status = "sourced", source = "as very_dry_eps_r" }
+limiting_height_km = { value = 90.0, unit = "km", status = "assumed", source = "where a wave leaves the plasma: below it keeps its polarisation. Only the direction of the magnetic field there counts" }

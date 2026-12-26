@@ -1,0 +1,5 @@
+waves   lands at   to the right of the path   lost at the sea
+O+O     1300 km                 132 km                   0.2 dB
+O+X     1270 km                 118 km                  19.9 dB
+X+O     1238 km                  78 km                  20.0 dB
+X+X     1210 km                  68 km                   0.2 dB

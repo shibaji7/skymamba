@@ -1,0 +1,17 @@
+# What Codecov reports (https://docs.codecov.com/docs/codecov-yaml). The floors that fail a run are in pyproject.toml.
+coverage:
+  status:
+    project:
+      default:
+        target: auto
+        threshold: 1%
+    patch:
+      default:
+        informational: true
+comment:
+  layout: "condensed_header, diff, files"
+ignore:
+  - "tests/"
+  - "scripts/"
+  - "examples/"
+  - "docs/"

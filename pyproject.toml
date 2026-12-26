@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skymamba"
+dynamic = ["version"]
+description = "HF radio propagation through a structured ionosphere: ray tracing, absorption and full-wave solvers."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{name = "Shibaji Chakraborty"}]
+maintainers = [{name = "Shibaji Chakraborty"}]
+keywords = ["HF propagation", "ionosphere", "ray tracing", "absorption", "sporadic E", "plasma bubble", "space weather"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Physics",
+  "Typing :: Typed",
+]
+license = "LGPL-3.0-or-later"
+license-files = ["LICENSE", "COPYING", "NOTICE.md"]
+dependencies = ["numpy>=1.26", "scipy>=1.11"]
+
+[project.optional-dependencies]
+models = ["PyIRI", "xarray", "netCDF4", "h5py"]
+msis = ["pymsis>=0.9"]  # apart from "models": the MSIS code in it is for research and academic use only, see NOTICE.md
+plots = ["matplotlib>=3.8"]
+plots3d = ["matplotlib>=3.8", "plotly>=5.18"]
+dev = ["pytest>=8", "pytest-cov>=4", "pytest-xdist", "hypothesis", "mpmath", "ruff", "mypy", "pre-commit", "build", "twine"]
+docs = ["sphinx>=9.0,<9.1", "sphinx-rtd-theme>=3.0", "sphinx-autodoc-typehints>=3.6,<3.7", "sphinx-copybutton>=0.5", "myst-parser>=5.0", "matplotlib>=3.8", "plotly>=5.18"]
+
+[project.urls]
+Documentation = "https://skymamba.readthedocs.io"
+Source = "https://github.com/shibaji7/skymamba"
+Issues = "https://github.com/shibaji7/skymamba/issues"
+
+[tool.setuptools.dynamic]
+version = {attr = "skymamba._version.__version__"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+skymamba = ["py.typed", "defaults/*.toml", "data/*.shc", "data/*.npz"]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = ["slow: takes more than about ten seconds"]
+
+[tool.coverage.run]
+branch = true
+source = ["skymamba"]
+
+[tool.skymamba.coverage-floors]
+# line coverage per module, checked by scripts/check_coverage_floors.py; a floor may only go up
+default = 90
+
+[tool.mypy]
+files = ["src/skymamba"]
+python_version = "3.11"
+strict = true
+
+[[tool.mypy.overrides]]
+module = ["scipy.*", "plotly.*", "PyIRI.*", "pymsis.*", "h5py.*", "netCDF4.*", "mpmath.*"]
+ignore_missing_imports = true

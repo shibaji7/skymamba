@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: LGPL-3.0-or-later
+# Copyright (C) 2026 Shibaji Chakraborty
+# Settings of ionograms, maximum usable frequency, skip distance and coverage (skymamba.sounding).
+
+[sounding]
+min_elevation_deg = { value = 1.0, unit = "deg", status = "assumed", source = "lower rays are usually blocked by terrain; the same as in homing" }
+elevation_step_deg = { value = 0.5, unit = "deg", status = "assumed", source = "first fan of rays; a structure that makes the landing range swing back and forth within one step is not resolved, and needs a smaller one" }
+gap_parts = { value = 48, unit = "1", status = "assumed", source = "parts into which an elevation interval is cut where rays stop landing or change layer: two cuts then reach finest_step_deg; changes the run time only" }
+finest_step_deg = { value = 2.5e-4, unit = "deg", status = "assumed", source = "a high ray that needs a finer launch angle carries almost no power; the same as in homing" }
+steepest_km_deg = { value = 4e6, unit = "km/deg", status = "assumed", source = "an interval below finest_step_deg across which the landing distance changes faster is a jump: the rays in between balance on a thin layer. 1 km for 2.5e-7 deg; high rays next to finest_step_deg reach some 4e5" }
+tol_km = { value = 0.01, unit = "km", status = "assumed", source = "largest miss of a ray at the receiver, and error of the shortest landing range; a third of the shortest HF wavelength, the same as in homing" }
+max_rounds = { value = 12, unit = "1", status = "assumed", source = "times the fan is refined; 3 to 5 are normal, the rest is for a receiver next to the skip distance" }
+frequencies_at_once = { value = 12, unit = "1", status = "assumed", source = "searches that share their calls of the tracer; changes time and memory only. An ionogram of 23 frequencies under a Chapman layer took 19, 7.4, 5.7 and 4.9 s and 0.16, 0.46, 0.63 and 0.95 GB with 1, 8, 12 and 23" }
+beyond_km = { value = 1000.0, unit = "km", status = "assumed", source = "a ray is followed until it is this far beyond the receiver: it does not come back. Rays caught between a tilted sporadic-E layer and the F layer otherwise take most of the time" }
+max_aim_corrections = { value = 6, unit = "1", status = "assumed", source = "sideways corrections of an O or X ray until it lands on the great circle within tol_km; 1 or 2 are normal" }
+far_from_receiver = { value = 20.0, unit = "1", status = "assumed", source = "an O or X ray that lands farther from the receiver than this many times its distance from the great circle is not corrected sideways: that moves its landing point along the circle by a few hundredths of this distance at most" }
+hop_tries_without_gain = { value = 6, unit = "1", status = "assumed", source = "landings of the last hop in a row that do not come at least a tenth closer to the receiver; then the ray is given up and counted. Rays that were found needed up to 4 (six media with a wave and sporadic E)" }
+max_hop_corrections = { value = 20, unit = "1", status = "assumed", source = "steps in elevation for a ray of several hops; 2 to 4 are normal in a tilted ionosphere, the rest is for high rays near penetration" }
+hop_tol_km = { value = 0.1, unit = "km", status = "assumed", source = "largest miss of a ray of several hops, about 0.3 microseconds of delay" }
+
+[sounding_layers]
+scan_step_km = { value = 1.0, unit = "km", status = "assumed", source = "heights at which the density is read to name the layer of a ray; closer inside thin layers that the medium declares" }
+top_km = { value = 1000.0, unit = "km", status = "assumed", source = "higher than any F2 peak" }
+e_top_km = { value = 150.0, unit = "km", status = "assumed", source = "a layer that peaks below this is E or Es, above it F; usual upper end of the E region" }
+es_max_thickness_km = { value = 5.0, unit = "km", status = "assumed", source = "a layer below e_top_km with a smaller full width at half of its prominence is Es; rocket layers were 0.5 to 2 km thick (Seddon, NASA TN D-1043, as cited in structures.toml), a normal E layer is some 20 km" }
+min_prominence = { value = 0.02, unit = "1", status = "assumed", source = "a maximum that stands out by less than this part of its own density is a ripple and not a layer" }
+
+[vertical_sounding]
+scan_step_km = { value = 0.1, unit = "km", status = "assumed", source = "heights at which a thin layer above the site is looked for; closer where the medium declares one" }
+start_x = { value = 1e-4, unit = "1", status = "assumed", source = "the full-wave solution starts where X = (fp/f)^2 first passes this: the jump reflects 6e-10 of the power, and the delay below it is some meters" }
+background_step_km = { value = 0.25, unit = "km", status = "assumed", source = "heights of the full-wave profile below the thin layer: straight lines are then right to 2e-4 for a density scale of 7 km" }
+layer_steps = { value = 400, unit = "1", status = "assumed", source = "heights of the full-wave profile in the thin layer: 67 in each scale of a sech^2 shape; at its critical frequency the loss of a layer 0.5 km thick is then right to 0.01 dB" }
+fade_km = { value = 4.0, unit = "km", status = "assumed", source = "above the thin layer the background fades linearly to zero over this height, some 40 wavelengths, so that the end of the profile does not reflect" }
+step_tolerance = { value = 1e-8, unit = "1", status = "assumed", source = "replaces layers1d.step_tolerance: amplitudes of a layer 1 km thick then differ from those with 1e-13 by 2e-7, in a tenth of the time" }
+delay_step_hz = { value = 200.0, unit = "Hz", status = "assumed", source = "half the frequency step for the delay from the phase; the phase turns by about 0.4 rad over 25 km at both" }
+max_layer_loss_db = { value = 60.0, unit = "dB", status = "assumed", source = "echoes that a thin layer weakens by more, or reflects more weakly, are left out: about the dynamic range of an ionosonde" }
+blanketing_loss_db = { value = 20.0, unit = "dB", status = "assumed", source = "the thin layer counts as blanketing while an echo from above it loses more than this on its two passes; depends on the ionosonde" }
+ground_loss_db = { value = 3.0, unit = "dB", status = "assumed", source = "loss at each reflection from the ground between hops; under 1 dB over sea and a few dB over dry ground, from memory" }
+
+[muf]
+scan_ratio = { value = 1.15, unit = "1", status = "assumed", source = "step of the search for the highest frequency that lands at the distance; a layer that supports the path in a narrower band above all others is missed" }
+rel_tol = { value = 1e-5, unit = "1", status = "assumed", source = "error of the maximum usable frequency from the search; the shortest range is then right to about 0.05 km at 1000 km" }
+lowest_x = { value = 1.05, unit = "1", status = "assumed", source = "lowest frequency tried for the X wave, in units of the largest gyrofrequency along the path: its rays end there, and the field may be a little stronger beside the path" }
+curvature_at_3000_km = { value = 1.1, unit = "1", status = "assumed", source = "fitted to muf() between 1000 and 3000 km: within 1 percent for one quasi-parabolic and two Chapman F layers; up to 3 percent too low for a Chapman E layer and 2.5 percent too high for a sporadic-E layer. Textbooks give 1.0 to 1.2, from memory" }
+estimate_points = { value = 400, unit = "1", status = "assumed", source = "vertical frequencies between zero and the highest critical frequency for the secant law, tried twice, the second time around the best" }

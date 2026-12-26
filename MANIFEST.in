@@ -1,0 +1,6 @@
+include LICENSE COPYING NOTICE.md README.md CHANGELOG.md ROADMAP.md CITATION.cff SECURITY.md CONTRIBUTING.md ruff.toml
+recursive-include tests *.py
+recursive-include docs *.md *.py *.txt *.svg
+recursive-include scripts *.py
+prune docs/_build
+global-exclude __pycache__ *.py[cod]

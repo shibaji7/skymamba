@@ -1,0 +1,10 @@
+azimuth   third landing   without the disturbance   apart
+  -14 deg      3459 km                3470 km           11 km
+   -8 deg      3548 km                3470 km           81 km
+   -2 deg      3266 km                3470 km          212 km
+    4 deg      3326 km                3469 km          162 km
+   10 deg      3414 km                3467 km           61 km
+   16 deg      3456 km                3466 km           27 km
+   22 deg      3474 km                3464 km           20 km
+   28 deg      3514 km                3461 km          133 km
+   34 deg      3406 km                3459 km           69 km

@@ -1,0 +1,20 @@
+to the north
+  waves  ray   elevation  group path  lost at the ground
+  O+O    low     21.4 deg     2912 km             10.4 dB
+  O+O    high    28.1 deg     3101 km              0.8 dB
+  X+X    low     20.4 deg     2891 km             10.7 dB
+  X+X    high    30.4 deg     3198 km              0.4 dB
+  O+X    low     20.8 deg     2901 km              0.6 dB
+  O+X    high    28.8 deg     3132 km             10.7 dB
+  X+O    low     20.8 deg     2901 km              0.7 dB
+  X+O    high    28.8 deg     3132 km             11.6 dB
+to the east
+  waves  ray   elevation  group path  lost at the ground
+  O+O    low     21.1 deg     2904 km              0.3 dB
+  O+O    high    28.9 deg     3131 km              0.2 dB
+  X+X    low     20.6 deg     2896 km              0.3 dB
+  X+X    high    29.6 deg     3170 km              0.2 dB
+  O+X    low     20.8 deg     2900 km             23.7 dB
+  O+X    high    29.3 deg     3150 km             26.2 dB
+  X+O    low     20.8 deg     2900 km             22.6 dB
+  X+O    high    29.2 deg     3148 km             25.4 dB

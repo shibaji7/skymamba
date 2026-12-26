@@ -1,0 +1,73 @@
+name: tests
+
+# Lint, formatting, types, licence headers and release consistency run once. The fast tests run on every supported Python, with a coverage floor
+# for every module (pyproject.toml), and the slow ones on one of them.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: lint, types and consistency
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: python -m pip install -q -e ".[models,msis,plots,plots3d,dev]"
+      - run: make lint types spdx release-check PY=python
+
+  pytest:
+    name: pytest (python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: python -m pip install -q -e ".[models,msis,plots,plots3d,dev]"
+      - name: Fast tests, with a coverage floor for every module
+        run: make cov PY=python JOBS=4
+      - name: Upload coverage to Codecov
+        # One leg uploads. The repository variable CODECOV_UPLOAD set to "false" turns it off. A missing token (a pull request from a fork) must
+        # not fail the tests.
+        if: success() && matrix.python-version == '3.12' && vars.CODECOV_UPLOAD != 'false'
+        uses: codecov/codecov-action@v7
+        with:
+          files: coverage.xml
+          token: ${{ secrets.CODECOV_TOKEN }}
+          fail_ci_if_error: false
+
+  slow:
+    name: slow tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: python -m pip install -q -e ".[models,msis,plots,plots3d,dev]"
+      - run: make slow PY=python JOBS=4

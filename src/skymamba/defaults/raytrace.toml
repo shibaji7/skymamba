@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: LGPL-3.0-or-later
+# Copyright (C) 2026 Shibaji Chakraborty
+# Settings of the ray tracers. "300 rays" below: 10 MHz, elevations 3 to 60 deg, landing point against steps of 1 km (0.2 km in height)
+# with tol_km = 1e-10, in a Chapman layer (smooth), a parabolic layer (kink at its base) and an Epstein layer of scale 0.14 km.
+
+[ray3d]
+max_step_km = { value = 5.0, unit = "km", status = "assumed", source = "300 rays: 10 km changes no landing point by more than 1 m; 5 km samples structures of about 10 km along a level ray" }
+max_height_step_km = { value = 1.0, unit = "km", status = "assumed", source = "the only guard against a thin layer that the medium does not declare: thinner than about 0.5 km it can then be missed" }
+thin_layer_fraction = { value = 0.25, unit = "1", status = "assumed", source = "largest change of height, and of distance along the ground, in a declared thin layer, in units of its scales: half of the largest that contracts.ThinLayer allows" }
+tol_km = { value = 1e-8, unit = "km", status = "assumed", source = "300 rays: worst landing error 0.3 m at the kink of the parabolic layer (3 m with 1e-7, 34 m with 1e-6) at the same run time; about 2 mm in the smooth layers" }
+direction_scale_km = { value = 100.0, unit = "km", status = "assumed", source = "a direction error counts as the distance it causes after this path: the order of the distance from a layer to the ground" }
+min_step_km = { value = 1e-9, unit = "km", status = "assumed", source = "a step this short is accepted whatever its error estimate, to pass a jump in density; with 1e-6 the edge of a parabolic layer 30 m thick turned a ray by 1e-6 rad" }
+edge_tol_km = { value = 1e-3, unit = "km", status = "assumed", source = "a ray that leaves the medium ends within 1 m of the edge" }
+landing_tol_km = { value = 1e-8, unit = "km", status = "assumed", source = "height error at the ground or the target height; Newton's method reaches it easily, and rounding is 1e-12 km" }
+max_path_km = { value = 10000.0, unit = "km", status = "assumed", source = "longer than one hop from horizon to horizon (about 4000 km); ends rays caught inside a layer" }
+max_steps = { value = 100000, unit = "1", status = "assumed", source = "ten times the steps of a vertical ray of 10000 km" }
+max_dispersion_error = { value = 1e-3, unit = "1", status = "assumed", source = "a warning above this |p^2 - n^2|: it turns a ray by about 0.5 mrad, 0.5 km after 1000 km; consistent media stay below 1e-6" }
+field_step_km = { value = 1.0, unit = "km", status = "assumed", source = "O and X rays: distance to each side for the gradient of the magnetic field, which varies over 2000 km; 0.1 to 10 km gave the same landing points within 1 cm" }
+
+[homing]
+min_elevation_deg = { value = 1.0, unit = "deg", status = "assumed", source = "lower rays are usually blocked by terrain" }
+max_elevation_deg = { value = 90.0, unit = "deg", status = "assumed", source = "the zenith" }
+elevation_step_deg = { value = 1.0, unit = "deg", status = "assumed", source = "0.25 deg found the same rays on three paths through a 15 percent travelling wave of 250 km" }
+plane_step_deg = { value = 0.0625, unit = "deg", status = "assumed", source = "first step in the vertical plane of the great circle, which needs few rays; 0.25 deg missed two of 19 rays through a bubble with 10 km walls" }
+min_half_width_deg = { value = 5.0, unit = "deg", status = "assumed", source = "a 15 percent travelling wave of 250 km turned the azimuth by 1.4 deg at 1500 km and 3.1 deg at 850 km; a 30 percent wave of 60 km by up to 8 deg at 1300 km, which needs a wider fan; below 1150 km lateral_shift_km makes it wider" }
+lateral_shift_km = { value = 100.0, unit = "km", status = "assumed", source = "sideways shift of an echo from 300 km under a layer tilted by 10 deg: 2 x 300 x tan(10 deg)" }
+max_azimuth_step_deg = { value = 15.0, unit = "deg", status = "assumed", source = "24 azimuths all round for a near receiver, where neighbouring rays are close to each other" }
+min_azimuths = { value = 7, unit = "1", status = "assumed", source = "odd, so that the great circle is one of them; 25 found the same rays on three paths through a 15 percent travelling wave" }
+gap_parts = { value = 16, unit = "1", status = "assumed", source = "parts into which an elevation interval with a jump or an end of the landing points is cut at a time; changes the run time only" }
+cell_parts = { value = 4, unit = "1", status = "assumed", source = "parts in elevation and in azimuth of a cell near the receiver; a smooth map is then 16 times closer to linear" }
+finest_step_deg = { value = 2.5e-4, unit = "deg", status = "assumed", source = "a high ray that needs a finer launch angle for max_gap_km of range carries almost no power" }
+finest_tilted_step_deg = { value = 0.016, unit = "deg", status = "assumed", source = "the same limit for rays that leave the great circle, which costs many more rays; 1e-3 deg found one more ray, of 3000 km per degree, in one of six cases, for three times the rays, and did not end within max_rays in a 30 percent wave of 60 km" }
+linear_within_km = { value = 1.0, unit = "km", status = "assumed", source = "landing points this close to linear interpolation are a safe start for Newton's method" }
+max_rays = { value = 40000, unit = "1", status = "assumed", source = "a search beyond this stops with a warning; a layered medium needs 2800, waves 2300 to 6500, a bubble with 10 km walls about 15000" }
+max_gap_km = { value = 50.0, unit = "km", status = "assumed", source = "linear interpolation over a wider gap is a poor start for Newton's method; two layers differ by more" }
+extra_path_km = { value = 3000.0, unit = "km", status = "assumed", source = "longest group path beyond the distance to the receiver: room for a slow high ray, and an end for rays caught inside a layer" }
+tol_km = { value = 0.01, unit = "km", status = "assumed", source = "a third of the shortest HF wavelength; the last Newton step usually ends far below" }
+max_iterations = { value = 25, unit = "1", status = "assumed", source = "two or three are normal; the rest is for candidates next to a skip distance" }
+search_step_factor = { value = 4.0, unit = "1", status = "assumed", source = "longest steps of the search in units of those in [ray3d], in a medium that declares its thin layers: 180 rays then land within 0.2 m of the full accuracy, four times faster" }
+search_tol_factor = { value = 100.0, unit = "1", status = "assumed", source = "error of a step in the search in units of ray3d.tol_km: 180 rays land within 0.2 m, far below homing.tol_km" }
+search_every = { value = 10, unit = "1", status = "assumed", source = "follow: a full search for new rays at every tenth time" }
+max_halvings = { value = 6, unit = "1", status = "assumed", source = "follow: a step in time is cut to 1/64 at most before a ray counts as ended" }
+max_change = { value = 0.5, unit = "1", status = "assumed", source = "follow: largest relative change of the derivative of the landing point in one step; below 1 it cannot have passed through zero, where two rays meet" }

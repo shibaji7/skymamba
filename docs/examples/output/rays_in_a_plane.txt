@@ -1,0 +1,13 @@
+elevation  range  turning height  group path  end
+      deg     km              km          km
+        5   2446             207        2528  ground
+       10   1859             213        1950  ground
+       15   1487             220        1596  ground
+       20   1245             230        1377  ground
+       25   1086             240        1249  ground
+       30    990             254        1196  ground
+       35   1010             276        1300  ground
+       40      -               -           -  penetrated
+       45      -               -           -  penetrated
+       50      -               -           -  penetrated
+       55      -               -           -  penetrated

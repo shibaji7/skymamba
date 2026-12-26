@@ -1,0 +1,44 @@
+# Lint and format rules, from SCUBAS and BOLTS. skymamba starts without a debt list and stays that way.
+line-length = 130
+target-version = "py311"
+src = ["src", "tests"]
+extend-exclude = ["docs/_build", "scripts/make_logo.py"]
+
+[lint]
+select = [
+  "E", "W",   # pycodestyle
+  "F",        # pyflakes
+  "I",        # import order
+  "B",        # bugbear
+  "UP",       # pyupgrade
+  "C4",       # comprehensions
+  "SIM",      # simplifications
+  "RUF",      # ruff-specific
+  "N",        # pep8-naming (symbols from the transmission-line literature are a documented exception, see ignore)
+  "D",        # pydocstyle (NumPy convention, scubas only)
+  "PTH",      # pathlib instead of os.path / open
+  "PERF",     # performance anti-patterns
+  "ANN",      # type annotations on every public function (scubas only)
+  "C90",      # McCabe complexity (default 10)
+  "ARG",      # unused arguments
+  "PLR0911", "PLR0912", "PLR0913", "PLR0915", "PLR2004",   # too many returns / branches / arguments / statements, magic values
+]
+# RUF001-3: Greek letters and units appear on purpose. N8xx: physics keeps its literature symbols. D105/D107: the class documents them.
+ignore = ["RUF001", "RUF002", "RUF003", "SIM108", "N802", "N803", "N806", "N815", "N816", "D105", "D107", "D401", "ANN401"]
+
+[lint.pycodestyle]
+max-line-length = 140
+
+[lint.pydocstyle]
+convention = "numpy"
+
+[lint.pylint]
+max-args = 12
+
+[lint.per-file-ignores]
+"tests/*" = ["D", "ANN", "ARG", "PLR", "PTH", "RUF012", "N", "C90"]
+"examples/*" = ["D", "ANN", "ARG", "PLR", "C90"]
+"scripts/make_logo.py" = ["ALL"]
+"scripts/*" = ["E501", "D", "ANN", "PLR", "C90"]
+"docs/*" = ["D", "ANN", "ARG", "A", "E402", "I"]
+"__init__.py" = ["F401"]

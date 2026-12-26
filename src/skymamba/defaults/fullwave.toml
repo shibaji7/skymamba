@@ -1,0 +1,15 @@
+# Settings of the solver for level layers and of the phase screens (skymamba.fullwave).
+
+[layers1d]
+step_tolerance = { value = 1.0e-13, unit = "1", status = "assumed", source = "largest estimated error of one step in its scattering amplitudes; the Airy-function solution of linear layers 5 to 330 wavelengths thick is then met to 3e-11" }
+max_steps = { value = 2000000, unit = "1", status = "assumed", source = "about 1 GB of memory with a magnetic field; a layer 100 km thick at 10 MHz needs about 6e4" }
+
+[phase_screen]
+edge_fraction = { value = 0.1, unit = "1", status = "assumed", source = "part of the width on each side where the field is damped; 0 makes the window periodic" }
+edge_damping_np = { value = 10.0, unit = "Np", status = "assumed", source = "damping at the very edge over a distance equal to the width of the damped part; it grows as the square of the depth into it" }
+max_angle_deg = { value = 20.0, unit = "deg", status = "assumed", source = "the split step misses the longer path of tilted waves inside a screen: 1/cos - 1, which is 6 % of the screen phase at 20 degrees" }
+max_wide_angle_power = { value = 1.0e-3, unit = "1", status = "assumed", source = "part of the power beyond max_angle_deg, or lost to waves that do not propagate, that gives an AccuracyWarning" }
+max_edge_loss = { value = 1.0e-3, unit = "1", status = "assumed", source = "part of the power damped at the edges that gives an AccuracyWarning" }
+max_reflected_power = { value = 1.0e-2, unit = "1", status = "assumed", source = "estimated reflected part of the power, left out by the method, that gives a ValidityWarning: reached by a uniform medium with free space below and above at X = 0.25" }
+max_index_change = { value = 0.05, unit = "1", status = "assumed", source = "departure of the refractive index from its mean over the wave that gives a ValidityWarning: the phase of tilted waves, k z angle^2/2, is then wrong by this part of itself, and reflection is neglected" }
+max_phase_step_rad = { value = 1.0, unit = "rad", status = "assumed", source = "change of the screen phase between neighbouring points that gives an AccuracyWarning; at pi the sampling fails" }

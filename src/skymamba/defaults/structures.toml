@@ -1,0 +1,30 @@
+# Defaults of skymamba.ionosphere.structures. Sources name what was read; "assumed" is a choice inside the range that the source gives.
+
+[sporadic_e]
+foEs_hz = { value = 4.5e6, unit = "Hz", status = "sourced", source = "Knisely and Emmons 2023, Front. Astron. Space Sci. 10, 1280228: foEs of their simulated layer; they quote a mean of about 3.0 MHz from Yu et al. 2020" }
+height_km = { value = 105.0, unit = "km", status = "assumed", source = "rounded; the main peaks of Wakabayashi et al. 2005, Ann. Geophys. 23, 2335, were at 102.7 and 104.6 km" }
+thickness_km = { value = 1.0, unit = "km", status = "assumed", source = "full width at half maximum; rocket layers were 0.5 to 2 km thick in Seddon, NASA TN D-1043. Wakabayashi et al. 2005, Ann. Geophys. 23, 2335, quote 1 to 3 km as general background, from earlier work" }
+edge_km = { value = 10.0, unit = "km", status = "assumed", source = "length of the horizontal edge of a patch; no measurement was found" }
+billow_wavelength_km = { value = 30.0, unit = "km", status = "sourced", source = "typical separation of the bands, 20 to 40 km in their own images: Hysell and Larsen 2021, JGR, doi 10.1029/2021JA029257; billows of about 5 km in Larsen et al. 2005, Ann. Geophys. 23, 2369" }
+rise_time_s = { value = 3600.0, unit = "s", status = "assumed", source = "longest time from the reference time that a rising or sinking layer covers: one hour, longer than any HF path needs" }
+
+[bubble]
+depth = { value = 0.99, unit = "", status = "assumed", source = "fraction of the density removed. Huang et al. 2012, JGR 117, A02314, give reductions of 1 to 3 orders of magnitude, but for the broad depletions made by merged bubbles; no statistics for single bubbles were read" }
+width_km = { value = 100.0, unit = "km", status = "sourced", source = "typical width of a fully developed bubble: Huang et al. 2012, JGR 117, A02314; 50 to 250 km in Zakharenkova et al. 2023, Space Weather, doi 10.1029/2023SW003438" }
+wall_km = { value = 20.0, unit = "km", status = "assumed", source = "length of the density ramp; the ramps of total electron content start at 22 km in the Brazilian threat model, Caamano et al. 2025, doi 10.33012/navi.689, Table 1. No direct statistics of the density wall were found" }
+bottom_km = { value = 250.0, unit = "km", status = "assumed", source = "lowest apex height, in the bottomside F region where bubbles start; Zakharenkova et al. 2023, doi 10.1029/2023SW003438" }
+top_km = { value = 800.0, unit = "km", status = "assumed", source = "highest apex height; from the bottomside to above 1000 km in Zakharenkova et al. 2023, doi 10.1029/2023SW003438, and 400 to 550 km for the bifurcations in Table 2 of Liu et al. 2011, Ann. Geophys. 29, 749" }
+cap_km = { value = 50.0, unit = "km", status = "assumed", source = "length of the ramps at the bottom and the top; no measurement was found" }
+foot_km = { value = 150.0, unit = "km", status = "assumed", source = "half of the depletion is left here; below, local production keeps the density up. No measurement was found" }
+foot_ramp_km = { value = 40.0, unit = "km", status = "assumed", source = "the depletion then fades between 170 and 130 km, above the E-region peak and sporadic E; no measurement was found" }
+
+[irregularity]
+rms = { value = 0.1, unit = "", status = "sourced", source = "relative rms above which Kil and Heelis 1998, JGR 103, 3969, call a structure high-intensity (1 to 5 percent is low)" }
+index = { value = 2.25, unit = "", status = "assumed", source = "middle of the range 2 to 2.5 of one-dimensional indices that Kil and Heelis 1998, JGR 103, 3969, cite from Dyson et al. 1974 and others; Ivarsen et al. 2025, arXiv:2506.08665, find a peak near 5/3 at scales larger than the break" }
+outer_km = { value = 10.0, unit = "km", status = "assumed", source = "upper end of the intermediate scales, 0.1 to 10 km, in Kil and Heelis 1998, JGR 103, 3969" }
+inner_km = { value = 0.4, unit = "km", status = "sourced", source = "most frequent scale at which the spectrum steepens: Ivarsen et al. 2025, arXiv:2506.08665, Fig. 4b" }
+reference_km = { value = 400.0, unit = "km", status = "assumed", source = "height above the magnetic equator at which the scales are measured; F region" }
+tile_outer_scales = { value = 8.0, unit = "", status = "assumed", source = "side of the square on which the field is made; places farther apart take other pieces of it, so the pattern does not repeat at a fixed distance" }
+max_apex_km = { value = 3000.0, unit = "km", status = "assumed", source = "limits the field to magnetic latitudes below 33 degrees at 300 km height, where the coordinates across the field are still close to lengths" }
+cells_per_inner_scale = { value = 4.0, unit = "", status = "assumed", source = "the power at the smallest resolved scale is then exp(-4) of the power law; the spectrum is checked in tests/ionosphere/test_structures_irregularity.py" }
+max_cells = { value = 4096.0, unit = "", status = "assumed", source = "cells along a side: 128 MB of memory" }

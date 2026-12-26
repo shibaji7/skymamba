@@ -1,0 +1,8 @@
+elevation  range   to the right of the path
+      deg     km                         km
+        8   1792                       11.2
+       16   1453                      -16.7
+       24    999                       -7.8
+       32    737                       16.9
+       40    589                       44.2
+       48    492                       96.0

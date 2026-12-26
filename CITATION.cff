@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use skymamba, please cite it."
+title: "skymamba: HF radio propagation through a structured ionosphere"
+type: software
+version: 0.1.0a1
+date-released: 2026-12-24
+license: LGPL-3.0-or-later
+authors:
+  - family-names: Chakraborty
+    given-names: Shibaji
+repository-code: "https://github.com/shibaji7/skymamba"

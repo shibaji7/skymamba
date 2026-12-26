@@ -1,0 +1,13 @@
+elevation  range  closed form  group path  closed form
+      deg     km           km          km           km
+     6.00 2214.2       2214.2      2291.2       2291.2
+    12.00 1602.9       1602.9      1692.6       1692.6
+    18.00 1259.6       1259.6      1372.5       1372.5
+    24.00 1067.0       1067.0      1215.0       1215.0
+    30.00  976.2        976.2      1178.9       1178.9
+    36.00 1128.4       1128.4      1477.5       1477.5
+    36.54 1516.5       1516.5      2017.8       2017.8
+largest difference below 0.01 km: True
+skip distance 971.3 km at 31.5 deg, closed form 971.3 km at 31.5 deg
+low ray to 1500 km: 13.47 deg, group path 1594.4 km
+high ray to 1500 km: 36.54 deg, group path 1995.2 km

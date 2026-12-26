@@ -1,0 +1,11 @@
+                     hop  lands at  to the left  highest  elevation  azimuth  group path
+                                km           km       km        deg      deg          km
+the same everywhere    1      1184          0.0      203       18.0     90.0        1287
+the same everywhere    2      2368          0.0      203       18.0     90.0        2574
+the same everywhere    3      3552          0.0      203       18.0     90.0        3861
+evening                1      1195          0.0      204       17.8     90.0        1298
+evening                2      2473          0.0      209       16.1     90.0        2680
+evening                3      4082          0.0      236       12.5     90.0        4403
+evening and wave       1      1171         11.8      205       19.0     88.8        1277
+evening and wave       2      2362         48.4      213       18.6     87.7        2581
+evening and wave       3      3778        115.9      238       16.0     86.9        4124

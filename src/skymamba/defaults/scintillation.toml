@@ -1,0 +1,17 @@
+# Settings of skymamba.scintillation. "Assumed" is a choice; the source says why.
+
+[scintillation]
+points_per_fresnel_scale = { value = 4.0, unit = "1", status = "assumed", source = "points of the window in sqrt(wavelength x distance), below which an AccuracyWarning is given. The intensity varies mostly at sqrt(2) times that scale" }
+points_per_inner_scale = { value = 4.0, unit = "1", status = "assumed", source = "points of the window in the inner scale of the irregularities, below which an AccuracyWarning is given: the power at the shortest resolved wave is then exp(-4) of the power law" }
+heights_per_inner_scale = { value = 2.0, unit = "1", status = "assumed", source = "the same for the heights: the sum over heights then mixes in waves with exp(-4) of the power law" }
+min_outer_scales = { value = 1.0, unit = "1", status = "assumed", source = "usable width of the window in outer scales, below which an AccuracyWarning is given: one window then does not hold the slowest variations" }
+blend_fraction = { value = 0.1, unit = "1", status = "assumed", source = "part of the width on each side where the density is blended into its mean over the window, so that both sides match" }
+edge_fresnel_scales = { value = 1.5, unit = "1", status = "assumed", source = "least width left out beside the blended part, in sqrt(wavelength x distance); the effect of a wider window is checked in tests/scintillation/test_propagation.py" }
+edge_scattered_power = { value = 0.01, unit = "1", status = "assumed", source = "part of the scattered power that may come from the blended part: waves steeper than those that hold the rest are not waited for" }
+max_exit_intensity = { value = 4.0, unit = "1", status = "assumed", source = "largest intensity, in units of the mean, where the wave leaves the irregularities, above which a ValidityWarning is given. The split step has an error of 0.11 at a focus with 5.9, see skymamba.fullwave.phase_screen" }
+max_weak_s4 = { value = 0.3, unit = "1", status = "assumed", source = "S4 above which the weak-scatter formula gives a ValidityWarning; for one power law the formula is 1 % low at S4 = 0.45 and 7 % high at 0.83, see tests/scintillation/test_weak.py" }
+detrend_order = { value = 3, unit = "1", status = "assumed", source = "order of the Butterworth high-pass filter, which is run forwards and backwards: the slope is that of order 6, usual for GNSS receivers with a cut-off of 0.1 Hz (from memory)" }
+min_detrend_periods = { value = 3.0, unit = "1", status = "assumed", source = "length of a series in periods of the cut-off, below which an AccuracyWarning is given: the ends of the filter then reach everywhere" }
+max_phase_step_rad = { value = 2.0, unit = "rad", status = "assumed", source = "change of the phase between neighbours above which an AccuracyWarning is given; at pi the phase can no longer be followed" }
+min_decorrelation_lengths = { value = 10.0, unit = "1", status = "assumed", source = "length of a series in decorrelation lengths, below which an AccuracyWarning is given" }
+decorrelation_level = { value = 0.36787944117144233, unit = "1", status = "assumed", source = "exp(-1), a common choice (from memory); 0.5 is used too" }

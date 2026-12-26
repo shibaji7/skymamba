@@ -1,0 +1,7 @@
+default_stages: [pre-commit]
+repos:
+  - repo: local
+    hooks:
+      - {id: ruff, name: ruff check, entry: python -m ruff check, language: system, types: [python]}
+      - {id: format, name: ruff format, entry: python -m ruff format --check, language: system, types: [python]}
+      - {id: spdx, name: licence headers, entry: python scripts/check_spdx.py, language: system, pass_filenames: false}

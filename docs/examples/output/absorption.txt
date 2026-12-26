@@ -1,0 +1,9 @@
+one hop at 20 deg elevation, towards the west
+frequency  isotropic      O      X
+      MHz         dB     dB     dB
+       10       9.34   9.00  10.12
+       14       4.09   3.95   4.33
+       18       2.39   2.32   2.50
+largest loss of a 5 MHz echo from straight above, up and down
+  isotropic: 12.8 dB at latitude 10, longitude -75
+  O: 12.3 dB at latitude -10, longitude -75

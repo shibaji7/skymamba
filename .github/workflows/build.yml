@@ -1,0 +1,38 @@
+name: build
+
+# Build the distributions and test what a user installs: the wheel goes into a clean environment, and tests run against it, not against the
+# checkout. Nothing is published here: that is release.yml.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Build sdist and wheel, and check what is inside
+        run: |
+          python -m pip install -q build twine
+          make build PY=python
+      - name: Install the wheel in a clean environment
+        run: |
+          python -m venv "$RUNNER_TEMP/clean"
+          "$RUNNER_TEMP/clean/bin/pip" install -q dist/*.whl pytest hypothesis mpmath
+          cd "$RUNNER_TEMP" && clean/bin/python -c "import skymamba.contracts, skymamba; assert 'site-packages' in skymamba.__file__; print(skymamba.__version__)"
+      - name: Tests against the installed wheel, without any extra
+        # an empty pythonpath and `pytest` instead of `python -m pytest` keep the checkout off sys.path
+        run: '"$RUNNER_TEMP/clean/bin/pytest" -o pythonpath= -q -m "not slow" tests/test_foundation.py tests/test_parameters.py tests/physics/test_ray2d.py tests/physics/test_fullwave_layers1d.py'

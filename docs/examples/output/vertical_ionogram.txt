@@ -1,0 +1,2 @@
+critical frequencies, O mode: 3.11 MHz at 110 km, 8.03 MHz at 280 km
+critical frequencies, X mode: 3.83 MHz at 110 km, 8.66 MHz at 280 km

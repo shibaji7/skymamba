@@ -1,0 +1,8 @@
+launched to the east  highest  lands at  to the north  group  ray to wave normal
+                           km        km   most    end     km   largest angle, deg
+isotropic               263.4     174.4    0.0    0.0  707.7                  0.0
+O                       263.5     187.9    6.4    1.4  734.3                 27.6
+X                       253.2     150.7   -2.5   -0.6  659.3                 14.7
+launched along the field, azimuth 351.2 deg: largest distance from the plane
+O                    0.05 km
+X                    0.05 km

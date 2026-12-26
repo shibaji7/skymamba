@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: LGPL-3.0-or-later
+# Copyright (C) 2026 Shibaji Chakraborty
+# Settings of skymamba.plots. They change what is drawn, never a result.
+
+[section_plot]
+range_cells = { value = 400, unit = "1", status = "assumed", source = "cells along the ground: about one for each pixel of a figure one column wide" }
+height_cells = { value = 300, unit = "1", status = "assumed", source = "cells in height. A declared layer (contracts.ThinLayer) thinner than a cell is still found: the cell shows the largest density found in it" }
+max_samples_per_cell = { value = 64, unit = "1", status = "assumed", source = "limit of the heights looked at in one cell because of a thin layer; with cells of 2 km a layer of 0.06 km scale is still sampled twice" }
+density_decades = { value = 3.0, unit = "1", status = "assumed", source = "range of the logarithmic colours below the largest density; the night-time E region is about three decades below the F2 peak" }
+sideways_note_km = { value = 1.0, unit = "km", status = "assumed", source = "a ray that is farther than this from the drawn plane is mentioned; less than the width of a drawn line" }
+
+[profile_plot]
+decades = { value = 6.0, unit = "1", status = "assumed", source = "range of the logarithmic axis below the largest value: the tail of a Chapman layer would otherwise stretch it by hundreds" }
+max_index = { value = 2.0, unit = "1", status = "assumed", source = "right end of the axis of the refractive index at most: near a resonance the index has no limit" }
+
+[field_plot]
+floor_db = { value = 40.0, unit = "dB", status = "assumed", source = "range of the decibel colours below the largest value" }
+
+[globe_plot]
+ground_cells = { value = 600, unit = "1", status = "assumed", source = "cells of the ground along the path: about two pixels each in a figure of a page" }
+surface_cells = { value = 160, unit = "1", status = "assumed", source = "cells of a surface of equal density along the path; a wave of 300 km on a path of 3000 km gets 16 for each crest" }
+surface_step_km = { value = 4.0, unit = "km", status = "assumed", source = "heights at which such a surface is looked for; the density is taken as linear between them. A declared layer (contracts.ThinLayer) is looked at in steps of half its scale" }
+behind_part = { value = 0.02, unit = "1", status = "assumed", source = "a ray is drawn paler where it is farther behind the section than this part of the width of the ground" }
+
+[power_plot]
+range_db = { value = 40.0, unit = "dB", status = "assumed", source = "weakest power drawn, below the strongest: a receiver on the ground hardly uses more" }
+fade_db = { value = 8.0, unit = "dB", status = "assumed", source = "the colour fades in over this range above the weakest power drawn, so that weak noise does not catch the eye" }
+line_step_db = { value = 10.0, unit = "dB", status = "assumed", source = "between lines of equal power: three lines in the range above" }
+pixels = { value = 1400, unit = "1", status = "assumed", source = "across the scene: about two for each dot of a figure of a page" }

@@ -1,0 +1,4 @@
+wave          MUF  elevation  group path at the MUF
+isotropic  14.24 MHz   31.7 deg         1233 km
+O          13.97 MHz   31.7 deg         1231 km
+X          14.59 MHz   31.7 deg         1237 km

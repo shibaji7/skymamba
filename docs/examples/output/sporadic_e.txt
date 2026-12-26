@@ -1,0 +1,9 @@
+46 rays at 8 MHz, every degree from 15 to 60
+  turned by sporadic E: 21
+  turned by the F layer: 7
+  escaped: 17
+  caught between the two layers: 1
+elevations turned by sporadic E: 15 17 18 19 21 22 23 24 28 29 30 31 32 38 39 40 41 42 43 59 60
+part of the power reflected at vertical incidence, foEs 5 MHz
+  0.2 km thick: 0.999 at 4.5 MHz, 0.949 at 4.8 MHz, 0.483 at 5.0 MHz, 0.045 at 5.2 MHz, 0.001 at 5.5 MHz
+  1.0 km thick: 1.000 at 4.5 MHz, 1.000 at 4.8 MHz, 0.493 at 5.0 MHz, 0.000 at 5.2 MHz, 0.000 at 5.5 MHz

@@ -1,0 +1,7 @@
+version: 2
+updates:
+  # The actions of the workflows: each new version is a pull request, and its own run shows whether it works.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

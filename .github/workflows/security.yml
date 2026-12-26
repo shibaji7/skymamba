@@ -1,0 +1,30 @@
+name: security
+
+# Known weaknesses of the packages that skymamba installs.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "23 5 * * 1"  # every Monday: a new advisory can appear without a new commit
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pip-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: python -m pip install -q --upgrade pip && python -m pip install -q ".[models,msis,plots,plots3d]" pip-audit
+      - name: Audit the installed packages
+        # GHSA-rr9w-vmjp-9cg9 (CVE-2026-137940): Pillow <= 13.0.0, integer division in ImageMath can crash the process. No fixed release on
+        # 2026-12-26. Pillow comes in through matplotlib; skymamba does not use ImageMath. Remove this exception when there is a fixed Pillow.
+        run: python -m pip_audit --progress-spinner off --ignore-vuln GHSA-rr9w-vmjp-9cg9

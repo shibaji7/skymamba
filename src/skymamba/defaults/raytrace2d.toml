@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: LGPL-3.0-or-later
+# Copyright (C) 2026 Shibaji Chakraborty
+# Settings of vertical sounding (skymamba.raytrace.vertical) and of rays in the great-circle plane (skymamba.raytrace.ray2d).
+
+[vertical]
+scan_step_km = { value = 0.1, unit = "km", status = "assumed", source = "heights at which layers are looked for: any layer 0.2 km thick is seen, and thinner ones if the medium declares them (thin_layers)" }
+scan_top_km = { value = 2000.0, unit = "km", status = "assumed", source = "far above every F2 peak; the scan ends earlier where the medium ends" }
+panel_km = { value = 10.0, unit = "km", status = "assumed", source = "first cells of the integration, also cut at every layer peak; they are halved where needed, so this changes the run time only" }
+tol_km = { value = 1e-7, unit = "km", status = "assumed", source = "estimated error of one integration cell; the parabolic layer is then right to 1e-6 km up to 0.999 of its critical frequency" }
+max_cells = { value = 20000, unit = "1", status = "assumed", source = "largest number of integration cells for one frequency, an error beyond it; smooth layers need fewer than 100" }
+min_coupling_width = { value = 2e-10, unit = "1", status = "assumed", source = "width in X of the coupling zone at X = 1 below which its limit for a vertical field is used: about where the error of the limit, which grows with the width, crosses that of the integral, which falls with it. Both are then near 1e-5 km; 1e-3 km within 1 percent of the gyrofrequency" }
+min_passed_share = { value = 0.97, unit = "1", status = "assumed", source = "share of the power of an X wave that passes the height where the wave frequency is the gyrofrequency, exp(-pi k X L (1 + cos^2)/2) (Budden 1985, The Propagation of Radio Waves, chapter 19), below which there is no echo: 0.13 dB, X near 3e-7 at 1.4 MHz in a dipole field" }
+resonance_half_width_km = { value = 0.05, unit = "km", status = "assumed", source = "heights on each side of such a resonance that are integrated in closed form; the delay changes by less than 0.02 km from 0.025 to 0.1 km for shares above 0.97" }
+
+[ray2d]
+max_step_km = { value = 5.0, unit = "km", status = "assumed", source = "group path of one step; a level ray then samples structures of about 10 km" }
+max_height_step_km = { value = 1.0, unit = "km", status = "assumed", source = "the only guard against a thin layer that the medium does not declare: thinner than about 0.5 km it can then be missed" }
+thin_layer_fraction = { value = 0.25, unit = "1", status = "assumed", source = "largest change of height, and of distance along the ground, in a declared thin layer, in units of its scales: half of the largest that contracts.ThinLayer allows; the same as in ray3d" }
+tol_km = { value = 1e-8, unit = "km", status = "assumed", source = "error of one step; 59 rays of 2 to 60 deg under a quasi-parabolic layer then land within 0.5 m of the closed form (6 m with 1e-7) at the same run time" }
+direction_scale_km = { value = 100.0, unit = "km", status = "assumed", source = "a direction error counts as the distance it causes after this path: the order of the distance from a layer to the ground" }
+min_step_km = { value = 1e-9, unit = "km", status = "assumed", source = "a step this short is accepted whatever its error estimate, to pass a jump in density; the same as in ray3d, where 1e-6 turned a ray by 1e-6 rad at the edge of a parabolic layer 30 m thick" }
+edge_tol_km = { value = 1e-3, unit = "km", status = "assumed", source = "a ray that leaves the medium ends within 1 m of the edge" }
+landing_tol_km = { value = 1e-8, unit = "km", status = "assumed", source = "height error at the ground or the target height; Newton's method reaches it easily" }
+max_path_km = { value = 10000.0, unit = "km", status = "assumed", source = "longest group path: more than one hop from horizon to horizon (about 4000 km); ends rays caught inside a layer" }
+max_steps = { value = 100000, unit = "1", status = "assumed", source = "ten times the steps of a vertical ray of 10000 km" }
+max_sideways_km = { value = 3.0, unit = "km", status = "assumed", source = "estimated sideways shift above which a warning is given: the radius of the first Fresnel zone, sqrt(wavelength x D)/2 = 2.7 km, in the middle of a path of D = 1000 km at 10 MHz" }
+max_dispersion_error = { value = 1e-3, unit = "1", status = "assumed", source = "a warning above this |p^2 - n^2|: it turns a ray by about 0.5 mrad, 0.5 km after 1000 km; the same as in ray3d" }
