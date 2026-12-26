@@ -8,7 +8,7 @@ ionosphere.
 [![docs](https://github.com/shibaji7/skymamba/actions/workflows/docs.yml/badge.svg?branch=main)](https://github.com/shibaji7/skymamba/actions/workflows/docs.yml)
 [![security](https://github.com/shibaji7/skymamba/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/shibaji7/skymamba/actions/workflows/security.yml)
 [![Read the Docs](https://readthedocs.org/projects/skymamba/badge/?version=latest)](https://skymamba.readthedocs.io/en/latest/)
-[![PyPI](https://img.shields.io/pypi/v/skymamba.svg?label=pypi)](https://pypi.org/project/skymamba/)
+[![PyPI](https://img.shields.io/pypi/v/skymamba?label=pypi)](https://pypi.org/project/skymamba/)
 [![codecov](https://codecov.io/gh/shibaji7/skymamba/branch/main/graph/badge.svg)](https://codecov.io/gh/shibaji7/skymamba)
 [![Licence: LGPL v3+](https://img.shields.io/badge/licence-LGPL--3.0--or--later-blue.svg)](https://github.com/shibaji7/skymamba/blob/main/LICENSE)
 
