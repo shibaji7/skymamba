@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: LGPL-3.0-or-later
 # Copyright (C) 2026 Shibaji Chakraborty
-"""What the parts of the package hand to each other. Frozen after 0.1.0a1: a change here needs a decision record.
+"""What the parts of the package hand to each other. Frozen since 0.1.0: a change here needs a decision record.
 
 `Medium`
     the ionosphere at any point and time: every solver reads this and nothing else

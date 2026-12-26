@@ -13,7 +13,7 @@ ionosphere.
 [![Licence: LGPL v3+](https://img.shields.io/badge/licence-LGPL--3.0--or--later-blue.svg)](https://github.com/shibaji7/skymamba/blob/main/LICENSE)
 
 > [!WARNING]
-> **Status: alpha.** Research software, version 0.x, not on PyPI yet. The solvers are checked against theory and against each
+> **Status: alpha.** Research software, version 0.x. The solvers are checked against theory and against each
 > other, not yet against measurements. Names and numbers may still change.
 
 ```python
@@ -53,10 +53,10 @@ Read [the known limits](https://github.com/shibaji7/skymamba/blob/main/docs/user
 ## Installing
 
 ```bash
-git clone https://github.com/shibaji7/skymamba && cd skymamba
-pip install .                    # core: numpy and scipy only
-pip install ".[models,plots]"    # IRI and the readers for model files; figures
-pip install ".[msis]"            # MSIS neutral atmosphere: research and academic use only, see NOTICE.md
+pip install skymamba                    # core: numpy and scipy only
+pip install "skymamba[models,plots]"    # IRI and the readers for model files; figures
+pip install "skymamba[plots3d]"         # figures over the round Earth
+pip install "skymamba[msis]"            # MSIS neutral atmosphere: research and academic use only, see NOTICE.md
 ```
 
 Extras are loaded when they are first used. If one is missing you get the command to install it. Set `SKYMAMBA_AUTO_INSTALL=1` to let skymamba install
@@ -64,7 +64,7 @@ it for you at that moment; this is off by default. Python 3.11 or newer.
 
 ## Documentation
 
-It is in [docs/](https://github.com/shibaji7/skymamba/blob/main/docs/index.md); `make docs` builds it.
+It is at <https://skymamba.readthedocs.io>, and in the folder [docs/](https://github.com/shibaji7/skymamba/blob/main/docs/index.md); `make docs` builds it.
 [Quick start](https://github.com/shibaji7/skymamba/blob/main/docs/user/quickstart.md) ·
 [Units and conventions](https://github.com/shibaji7/skymamba/blob/main/docs/user/concepts.md) ·
 [Which solver](https://github.com/shibaji7/skymamba/blob/main/docs/user/choosing.md) ·

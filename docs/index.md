@@ -5,7 +5,7 @@ ionosphere.
 
 :::{warning}
 **Alpha.** skymamba is research software, version 0.x. The solvers are checked against theory and against each other, **not yet against measurements**. Names
-and numbers may still change. It is not on PyPI yet.
+and numbers may still change.
 :::
 
 ![Rays at 14 MHz through a Chapman layer](_static/figures/rays_in_a_plane.png)

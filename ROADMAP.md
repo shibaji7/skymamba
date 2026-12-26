@@ -1,6 +1,6 @@
 # Roadmap
 
-Version 0.1.0 will be the first release on PyPI, with what the README lists under "What works now".
+Version 0.1.0 is the first release on PyPI, with what the README lists under "What works now".
 
 ## Planned, not scheduled
 

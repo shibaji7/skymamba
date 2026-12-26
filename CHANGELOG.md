@@ -4,9 +4,9 @@ Changes that alter a number a user may already have say so, with the old and the
 
 ## [Unreleased]
 
-## [0.1.0a1] - 2026-12-24
+## [0.1.0] - 2026-12-26
 
-First public version, an alpha, not on PyPI yet. Read the page "Accuracy and known limits" of the user guide before you use a result.
+First release. skymamba is still an alpha: names and numbers may change. Read the page "Accuracy and known limits" of the user guide before you use a result.
 
 ### Added
 

@@ -1,11 +1,17 @@
 # Install
 
-skymamba needs Python 3.11 or newer, numpy and scipy. It is not on PyPI yet: install it from a clone.
+skymamba needs Python 3.11 or newer, numpy and scipy.
+
+```bash
+pip install skymamba                      # numpy and scipy only
+pip install "skymamba[models,plots]"      # with extras
+```
+
+For the newest state, or to work on skymamba itself:
 
 ```bash
 git clone https://github.com/shibaji7/skymamba && cd skymamba
-pip install .                      # numpy and scipy only
-pip install ".[models,plots]"      # with extras
+pip install -e ".[models,plots,dev]"
 ```
 
 ## Extras

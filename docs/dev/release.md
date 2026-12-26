@@ -2,7 +2,7 @@
 
 A release is a tag. Pushing `vX.Y.Z` starts `.github/workflows/release.yml`. It checks the tag against the version and the changelog and builds the package.
 Only while the repository variable `PUBLISH_ENABLED` is `true` does it go on to TestPyPI, PyPI (after a manual approval) and a GitHub Release.
-The variable is not set, so nothing is uploaded today.
+`make publish-status` says how it is set.
 
 ## Once, before the first release (the owner)
 
@@ -18,7 +18,7 @@ The variable is not set, so nothing is uploaded today.
 
 1. Set `__version__` in `src/skymamba/_version.py` and the version and date in `CITATION.cff`, and move the `Unreleased` entries of `CHANGELOG.md` into
    `## [X.Y.Z] - date`. `make release-check` says whether they agree.
-2. `make qa build`, and a green CI on `main`.
+2. `make qa build`, and all workflows green on `main`.
 3. The owner tags and pushes: `git tag vX.Y.Z && git push origin vX.Y.Z`, and approves the `pypi` environment when asked.
 4. Install it in a clean environment and try it.
 
